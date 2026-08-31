@@ -9,7 +9,7 @@ map("o", "<leader>", "iw")
 
 --
 -- map("n", "<C-i>", "<C-i>")
-vim.api.nvim_set_keymap("n", "<C-i>", "<C-i>", { noremap = true,})
+vim.api.nvim_set_keymap("n", "<C-i>", "<C-i>", { noremap = true })
 
 -- V-BLOCK
 map("v", "v", "<C-v>")
