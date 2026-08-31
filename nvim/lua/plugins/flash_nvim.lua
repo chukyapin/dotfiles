@@ -6,7 +6,9 @@ return {
       distance = false,
     },
     modes = {
-      search = { enabled = false },
+      search = {
+        enabled = false,
+      },
       char = {
         enabled = false,
       },
@@ -22,7 +24,7 @@ return {
       desc = "Flash",
     },
     {
-      "<leader>r",
+      "R",
       mode = { "n", "x", "o" },
       function()
         require("fash").treesitter()

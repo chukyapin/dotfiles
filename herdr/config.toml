@@ -12,8 +12,11 @@ agent_panel_sort = "spaces"
 kitty_graphics = true
 
 [theme]
-name = "gruvbox"
+name = "catppuccin"
 auto_switch = false
+[theme.chustom]
+surface_dim = "#444477"
+green = "#aaaaaa"
 
 [update]
 channel = "stable" # For Nix management
@@ -21,7 +24,7 @@ version_check = false # For Nix management
 
 
 [keys]
-prefix = "ctrl+a"
+prefix = "ctrl+q
 help = "prefix+?"
 settings = "prefix+s"
 detach = "prefix+q"
