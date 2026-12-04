@@ -56,12 +56,12 @@ return {
         highlight HlSearchLensNear guifg=white guibg=olive
         highlight HlSearchLens guifg=#777777 guibg=#FFFFFFFF
       ]])
-      vim.cmd([[
-        augroup scrollbar_search_hide
-            autocmd!
-            autocmd CmdlineLeave : lua require('scrollbar.handlers.search').handler.hide()
-        augroup END
-      ]])
+      -- vim.cmd([[
+      --   augroup scrollbar_search_hide
+      --       autocmd!
+      --       autocmd CmdlineLeave : lua require('scrollbar.handlers.search').handler.hide()
+      --   augroup END
+      -- ]])
     end,
   },
   {
