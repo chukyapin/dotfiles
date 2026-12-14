@@ -1,13 +1,15 @@
 return {
   "petertriho/nvim-scrollbar",
-  event = "VeryLazy", -- nvim-hlslensの初期化にあわせる
+  event = "VeryLazy",
   opts = {
-    handle = {
-      color = "gray",
-      blend = 50,
+    providers = {
+      search = true, -- v2では標準でオン。nvim-hlslensは不要
     },
-    handlers = {
-      search = true,
+    scrollbar = {
+      thumb = {
+        blend = 50,
+        highlight = { bg = "gray" },
+      },
     },
   },
 }

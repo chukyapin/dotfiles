@@ -58,7 +58,7 @@ return {
 	keys = {
 		-- { "<space>q", function() Snacks.bufdelete() end },
 		{ "<C-y>d", function() Snacks.picker.diagnostics() end },
-		{ "<leader>p", function() Snacks.picker.pickers() end },
+		{ "<C-y>p", function() Snacks.picker.pickers() end },
     { "<C-y>e", function() Snacks.picker.explorer({ layout = "sidebar" }) end, silent = true },
 		{ "<C-y>s", function() Snacks.picker.smart() end },
 		{ "<C-y>f", function() Snacks.picker.files() end, desc = "find files" },
@@ -345,7 +345,7 @@ return {
         input = {
           keys = {
             ["<esc>"] = { "close", mode = { "i", "n" } },
-            ["<A-o>"] = { "qflist", mode = { "i", "n" } },
+            ["<C-o>"] = { "qflist", mode = { "i", "n" } },
             ["<C-d>"] = { "preview_scroll_down", mode = { "i", "n" } },
             ["<C-u>"] = { "preview_scroll_up", mode = { "i", "n" } },
             ["<C-]>"] = { "toggle_live", mode = { "i", "n" } },
