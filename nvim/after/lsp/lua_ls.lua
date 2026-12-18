@@ -1,36 +1,54 @@
+---@type vim.lsp.Config
 return {
-  on_init = function(client)
-    if client.workspace_folders then
-      local path = client.workspace_folders[1].name
-      if vim.uv.fs_stat(path .. "/.luarc.json") or vim.uv.fs_stat(path .. "/.luarc.jsonc") then
-        return
-      end
-    end
-
-    client.config.settings.Lua = vim.tbl_deep_extend("force", client.config.settings.Lua, {
-      runtime = {
-        version = "LuaJIT",
-      },
+  single_file_support = true,
+  settings = {
+    Lua = {
       workspace = {
         checkThirdParty = false,
-        library = {
-          vim.env.VIMRUNTIME,
+        library = { vim.env.VIMRUNTIME },
+      },
+      misc = {
+        parameters = {
+          -- "--log-level=trace",
         },
       },
       hint = {
         enable = true,
-        arrayIndex = "Disable",
+        setType = false,
+        paramType = true,
         paramName = "Disable",
         semicolon = "Disable",
+        arrayIndex = "Disable",
+      },
+      doc = {
+        privateName = { "^_" },
+      },
+      type = {
+        castNumberToInteger = true,
       },
       diagnostics = {
-        groupFileStatus = {
-          await = "Opened",
+        disable = { "incomplete-signature-doc", "trailing-space" },
+        -- enable = false,
+        groupSeverity = {
+          strong = "Warning",
+          strict = "Warning",
         },
+        groupFileStatus = {
+          ["ambiguity"] = "Opened",
+          ["await"] = "Opened",
+          ["codestyle"] = "None",
+          ["duplicate"] = "Opened",
+          ["global"] = "Opened",
+          ["luadoc"] = "Opened",
+          ["redefined"] = "Opened",
+          ["strict"] = "Opened",
+          ["strong"] = "Opened",
+          ["type-check"] = "Opened",
+          ["unbalanced"] = "Opened",
+          ["unused"] = "Opened",
+        },
+        unusedLocalExclude = { "_*" },
       },
-    })
-  end,
-  settings = {
-    Lua = {},
+    },
   },
 }

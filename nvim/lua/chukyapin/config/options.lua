@@ -30,6 +30,9 @@ vim.opt.pumheight = 10 -- Height of the popup menu
 vim.opt.pumblend = 10 -- Transparency of the popup menu
 vim.opt.winborder = "rounded" -- Rounded window borders
 vim.opt.laststatus = 3
+-- 0（不透明）〜 100（完全透明）で指定（15〜30 程度が見やすい
+vim.opt.pumblend = 40
+vim.opt.winblend = 40
 
 -- File handling settings
 vim.opt.writebackup = false -- Disable backup files

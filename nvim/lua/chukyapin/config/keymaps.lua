@@ -13,20 +13,17 @@ vim.api.nvim_set_keymap("n", "<C-i>", "<C-i>", { noremap = true })
 -- V-BLOCK
 map("v", "v", "<C-v>")
 
+-- Incriment/decriment number
+map("n", "+", "<C-a>")
+map("n", "-", "<C-x>")
+
 -- Yank &  dlelete
 map("n", "<space><space>y", ":%+y<CR>", opts)
 map("n", "<space><space>d", ":%+d<CR>", opts)
 
 -- cnext / cprevious
-map("n", "<Space>J", ":cnext<CR>", { silent = true })
-map("n", "<Space>K", ":cprevious<CR>", { silent = true })
-
--- バッファ切り替え
-map("n", "<Space>r", ":b#<CR>", { silent = true })
-map("n", "<Space>e", ":BufferPick<CR>", { silent = true })
-map("n", "<Space>l", ":BufferNext<CR>", { silent = true })
-map("n", "<Space>h", ":BufferPrevious<CR>", { silent = true })
--- map("n", "<Space>w", ":BufferCloseAllButVisible<CR>", { silent = true })
+map("n", "<Space>j", ":cnext<CR>", { silent = true })
+map("n", "<Space>k", ":cprevious<CR>", { silent = true })
 
 -- Save & Quit
 map("n", "<leader>w", ":write<CR>", opts)
@@ -46,15 +43,20 @@ map("n", "<leader>i", function() end)
 map("v", "<C-t>", ">gv")
 map("v", "<C-d>", "<gv")
 
+--  Split windw
+map("n", "|", ":vsplit<CR>", opts)
+map("n", "_", ":split<CR>", opts)
+
 -- Move window
 map("n", "sh", "<C-w>h")
 map("n", "sj", "<C-w>j")
 map("n", "sk", "<C-w>k")
 map("n", "sl", "<C-w>l")
 
---  Split windw
-map("n", "|", ":vsplit<CR>", opts)
-map("n", "_", ":split<CR>", opts)
+-- New tab
+map("n", "te", ":tabedit<CR>")
+map("n", "<leader>l", ":tabnext<CR>")
+map("n", "<leader>he", ":tabprev<CR>")
 
 map({ "n", "v", "o" }, "M", "%")
 
@@ -92,10 +94,6 @@ map("x", "k", function()
     return "k"
   end
 end, { expr = true })
-
--- Buffer
-map("n", "tn", ":tabedit ", opts)
-map("n", "<space>cl", ":CloseBuffers<CR>", opts)
 
 for _, quote in ipairs({ '"', "'", "`" }) do
   map({ "x", "o" }, "a" .. quote, "2i" .. quote)
