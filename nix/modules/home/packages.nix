@@ -39,7 +39,6 @@ in
     # エディタ/ターミナル
     neovim
     starship
-    herdr
     wezterm
     kanata
     
@@ -69,7 +68,7 @@ in
     awscli2
     k6
     vhs
-    tfupdate
+    # tfupdate
     # pre-commit # 一時的に無効化（swiftビルドエラー回避）
 
     # Python ツール
