@@ -79,13 +79,13 @@ map({
   { "K", vim.lsp.buf.hover, desc = "Hover" },
   { "gK", vim.lsp.buf.signature_help, desc = "Signature Help" },
   {
-    "<c-k>",
+    "<C-k>",
     vim.lsp.buf.signature_help,
     desc = "Signature Help",
     mode = "i",
   },
   {
-    "<c-j>",
+    "<C-j>",
     function()
       vim.diagnostic.jump({ count = 1, float = true })
     end,
@@ -98,7 +98,7 @@ map({
     desc = "Code Action",
     mode = { "n", "x" },
   },
-  { "<leader>cr", vim.lsp.buf.rename, desc = "Rename" },
+  { "<lealer>cr", vim.lsp.buf.rename, desc = "Rename" },
   {
     "<leader>f",
     function()
@@ -173,18 +173,19 @@ map({
     end,
     desc = "List buffers",
   },
-  { ";e", Snacks.picker.diagnostics, desc = "Diagnostics" },
+  -- { ";e", Snacks.picker.diagnostics, desc = "Diagnostics" },
+  { "<C-y>e", Snacks.picker.diagnostics, desc = "Diagnostics" },
   { ";c", Snacks.picker.lsp_incoming_calls, desc = "LSP incoming calls" },
   { "<C-y>n", Snacks.picker.notifications, desc = "Notifications" },
   {
-    "'g",
+    "<localleader>g",
     function()
       require("chukyapin.utils.lazygit").open()
     end,
     desc = "Lazygit",
   },
   {
-    ";h",
+    "<localleader>h",
     Snacks.picker.git_diff,
     desc = "Git Diff (Hunks)",
   },

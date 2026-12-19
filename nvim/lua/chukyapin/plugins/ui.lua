@@ -29,7 +29,7 @@ require("snacks").setup({
         pane = 2,
         section = "terminal",
         cmd = "colorscript -e square",
-        height = 4,
+        height = 6,
         padding = 2,
       },
       { section = "keys", gap = 3, padding = 3 },
