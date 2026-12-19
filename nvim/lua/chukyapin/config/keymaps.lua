@@ -56,7 +56,7 @@ map("n", "sl", "<C-w>l")
 -- New tab
 map("n", "te", ":tabedit<CR>")
 map("n", "<leader>l", ":tabnext<CR>")
-map("n", "<leader>he", ":tabprev<CR>")
+map("n", "<leader>h", ":tabprev<CR>")
 
 map({ "n", "v", "o" }, "M", "%")
 
