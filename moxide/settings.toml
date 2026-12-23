@@ -1,0 +1,10 @@
+# 1. デイリーノートのファイル名フォーマット(chrono形式)
+dairynote = "%Y-%m-%d-%A"
+
+# 2. デイリーノートの保存先フォルダ(Valutルートからの相対パス、またはフルパス)
+daily_notes_folder = "literature_note/Dairy"
+
+# 3. リンク補完の形式（デフォルト: true → [[タイトル]] / false → [タイトル](パス.md)）
+link_filenames_only = true
+
+title_headdings = true
