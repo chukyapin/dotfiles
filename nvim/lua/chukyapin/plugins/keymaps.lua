@@ -73,6 +73,14 @@ map({
     end,
     desc = "LSP Goto Definition",
   },
+  {
+    "<C-y>ls",
+    function()
+      Snacks.picker.lsp_symbols({
+        layout = "ivy",
+      })
+    end,
+  },
   { "gD", Snacks.picker.lsp_declarations, desc = "LSP Goto Declaration" },
   { "gy", Snacks.picker.lsp_type_definitions, desc = "LSP Goto T[y]pe Definition" },
   { "gr", Snacks.picker.lsp_references, desc = "LSP Goto Definition" },
@@ -113,23 +121,25 @@ map({
 map({
   { "<leader>cl", Snacks.picker.lsp_config, desc = "Lsp Info" },
   { "<leader>cR", Snacks.rename.rename_file, desc = "Rename File" },
-  -- { ";f", Snacks.picker.files, desc = "Find files" },
   { "<C-y>f", Snacks.picker.files, desc = "Find files" },
+  {
+    "<C-y>p",
+    function()
+      Snacks.picker.pickers()
+    end,
+  },
   {
     "<C-y>s",
     function()
       Snacks.picker.smart()
     end,
   },
-  -- { ";r", Snacks.picker.grep, desc = "Live grep" },
   { "<C-y>g", Snacks.picker.grep, desc = "Live grep" },
   {
     "<C-y>w",
     function()
       Snacks.picker.grep_word()
     end,
-    desc = "Word",
-    mode = { "n", "x" },
   },
   {
     "<C-y><Space>f",
@@ -185,10 +195,53 @@ map({
     desc = "Lazygit",
   },
   {
+    "<localleader>b",
+    function()
+      Snacks.picker.git_branches({ layout = "select" })
+    end,
+    desc = "Branches",
+  },
+  {
     "<localleader>h",
     Snacks.picker.git_diff,
     desc = "Git Diff (Hunks)",
   },
+
+  {
+    "<localleader>s",
+    function()
+      Snacks.picker.git_status()
+    end,
+  },
+  {
+    "<localleader>l",
+    function()
+      Snacks.picker.git_log_line()
+    end,
+    silent = true,
+  },
+  {
+    "<localleader>d",
+    function()
+      Snacks.picker.git_diff()
+    end,
+    silent = true,
+  },
+  {
+    "<localleader>f",
+    function()
+      Snacks.picker.git_log_file()
+    end,
+    silent = true,
+  },
+  -- {
+  --   "<localleader>e",
+  --   mode = { "n", "i" },
+  --   function()
+  --     git_recent.picker({ max_commit_count = 30 })
+  --   end,
+  --   silent = true,
+  -- },
   {
     "]]",
     function()
@@ -300,3 +353,12 @@ map({
   { "<leader>dh", "<cmd>CodeDiff history %<cr>", desc = "File history (current file)" },
   { "<leader>dH", "<cmd>CodeDiff history<cr>", desc = "File history (repo)" },
 })
+
+-- lasterisk
+vim.keymap.set("n", "*", function()
+  require("lasterisk").search()
+end, { desc = "Search word (stay cursor)" })
+
+vim.keymap.set({ "n", "x" }, "g*", function()
+  require("lasterisk").search({ is_whole = false })
+end, { desc = "Search partial (stay cursor)" })

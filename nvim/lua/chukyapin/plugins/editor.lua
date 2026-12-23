@@ -2,106 +2,6 @@
 ---@module 'blink.cmp'
 ---@type blink.cmp.Config
 require("blink.cmp").setup({
-  completion = {
-    menu = {
-      winblend = 80,
-    },
-    documentation = {
-      window = {
-        winblend = 80,
-      },
-    },
-  },
-  snippets = {
-    preset = "default",
-  },
-})
-
-require("mini.pairs").setup({
-  modes = { insert = true, command = true, terminal = false },
-})
-
-require("mini.diff").setup({
-  view = {
-    -- show whole reference part above whole buffer part, as in `git diff`
-    overlay_style = "hunk",
-  },
-  mappings = {
-    -- same keymaps as codediff.nvim
-    goto_next = "]c",
-    goto_prev = "[c",
-  },
-})
--- Comments
-require("todo-comments").setup()
-
--- Git integration
-require("gitsigns").setup()
-require("gitlinker").setup()
-
--- Formatting
-local oxfmtFormatter = { "oxfmt", "prettierd", "prettier", stop_after_first = true }
-require("conform").setup({
-  default_format_opts = {
-    timeout_ms = 3000,
-    async = false,
-    quiet = false,
-    lsp_format = "fallback",
-  },
-  formatters_by_ft = {
-    javascript = oxfmtFormatter,
-    typescript = oxfmtFormatter,
-    javascriptreact = oxfmtFormatter,
-    typescriptreact = oxfmtFormatter,
-    json = oxfmtFormatter,
-    css = oxfmtFormatter,
-    html = oxfmtFormatter,
-    markdown = oxfmtFormatter,
-    yaml = oxfmtFormatter,
-    less = oxfmtFormatter,
-    scss = oxfmtFormatter,
-    ["markdown.mdx"] = oxfmtFormatter,
-    lua = { "stylua" },
-    sh = { "shfmt" },
-    fish = { "fish_indent" },
-  },
-  formatters = {
-    oxfmt = {
-      -- Treat oxfmt as available only when the project has an oxfmt config
-      -- (.oxfmtrc.json / .oxfmtrc.jsonc). Without it, oxfmt is skipped and the
-      -- formatter list falls back to prettier.
-      require_cwd = true,
-    },
-  },
-  format_on_save = function(bufnr)
-    if vim.b[bufnr].disable_autoformat then
-      return
-    end
-    return {
-      timeout_ms = 500,
-      lsp_fallback = true,
-    }
-  end,
-})
-
--- Colors
-vim.lsp.document_color.enable(false)
-require("nvim-highlight-colors").setup({
-  render = "background",
-  enable_hex = true,
-  enable_short_hex = true,
-  enable_rgb = true,
-  enable_hsl = true,
-  enable_hsl_without_function = true,
-  enable_ansi = true,
-  enable_var_usage = true,
-  enable_tailwind = false,
-})
-
--- Completion
----@module 'blink.cmp'
----@type blink.cmp.Config
-require("blink.cmp").setup({
   snippets = {
     preset = "default",
   },
@@ -160,6 +60,12 @@ require("blink.cmp").setup({
 
   appearance = {
     kind_icons = Chukyapin.icons.kinds,
+  },
+})
+
+require("mini.surround").setup({
+  mappings = {
+    highlight = "",
   },
 })
 

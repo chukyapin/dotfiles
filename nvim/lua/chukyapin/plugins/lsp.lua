@@ -1,45 +1,55 @@
 require("mason").setup()
 require("mason-tool-installer").setup({
-	ensure_installed = {
-		"tree-sitter-cli",
-		"lua-language-server",
-		"prettier",
-		"prettierd",
-		"selene",
-		"shellcheck",
-		"shfmt",
-		"stylua",
-		"eslint-lsp",
-		"oxlint",
-		"oxfmt",
-		"tailwindcss-language-server",
-		"vtsls",
-		"copilot-language-server",
-		"rust-analyzer",
-	},
-	auto_update = false,
-	run_on_start = true,
+  ensure_installed = {
+    "copilot-language-server",
+    "emmet-ls",
+    "eslint-lsp",
+    "html-lsp",
+    "tree-sitter-cli",
+    "lua-language-server",
+    "markdown-oxide",
+    "selene",
+    "shellcheck",
+    "shfmt",
+    "stylua",
+    "tailwindcss-language-server",
+    "oxlint",
+    "oxfmt",
+    "prettier",
+    "prettierd",
+    "vtsls",
+    "rust-analyzer",
+  },
+  auto_update = false,
+  run_on_start = true,
 })
 
 local capabilities = {
-	workspace = {
-		fileOperations = {
-			didRename = true,
-			willRename = true,
-		},
-	},
+  workspace = {
+    fileOperations = {
+      didRename = true,
+      willRename = true,
+    },
+    didChangeWatchfedFiles = {
+      dynamicRegistration = true,
+    },
+  },
 }
+
 vim.lsp.config("*", {
-	capabilities = require("blink.cmp").get_lsp_capabilities(capabilities),
+  capabilities = require("blink.cmp").get_lsp_capabilities(capabilities),
 })
 
 vim.lsp.enable({
-	"eslint",
-	"oxlint",
-	"lua_ls",
-	"cssls",
-	"vtsls",
-	"tailwindcss",
-	"glsl_analyzer",
-	"rust_analyzer",
+  "eslint",
+  "emmet_ls",
+  "oxlint",
+  "lua_ls",
+  "markdown_oxide",
+  "html",
+  "cssls",
+  "vtsls",
+  "tailwindcss",
+  "glsl_analyzer",
+  "rust_analyzer",
 })

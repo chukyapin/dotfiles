@@ -7,11 +7,13 @@ map("n", "x", '"_x')
 -- Inner words
 map("o", "<leader>", "iw")
 
--- map("n", "<C-i>", "<C-i>")
-vim.api.nvim_set_keymap("n", "<C-i>", "<C-i>", { noremap = true })
+map("n", "<C-i>", "<C-i>")
+-- vim.api.nvim_set_keymap("n", "<C-i>", "<C-i>", { noremap = true })
 
 -- V-BLOCK
 map("v", "v", "<C-v>")
+
+map("n", "<ESC>", ":noh<CR>", opts)
 
 -- Incriment/decriment number
 map("n", "+", "<C-a>")
@@ -55,8 +57,8 @@ map("n", "sl", "<C-w>l")
 
 -- New tab
 map("n", "te", ":tabedit<CR>")
-map("n", "<leader>l", ":tabnext<CR>")
-map("n", "<leader>h", ":tabprev<CR>")
+map("n", "<TAB>", ":tabnext<CR>")
+map("n", "<S-TAB>", ":tabprev<CR>")
 
 map({ "n", "v", "o" }, "M", "%")
 

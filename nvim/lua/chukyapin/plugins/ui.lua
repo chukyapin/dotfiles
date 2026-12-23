@@ -1,6 +1,8 @@
 local icons = Chukyapin.icons
 local lualine_utils = require("chukyapin.utils.lualine")
 local lazygit_utils = require("chukyapin.utils.lazygit")
+local glow = require("undo-glow")
+local map = vim.keymap.set
 
 require("tokyonight").setup({
   transparent = true,
@@ -117,11 +119,11 @@ require("snacks").setup({
   },
 })
 
-require("tiny-cmdline").setup({
-  position = {
-    y = "20%",
-  },
-})
+-- require("tiny-cmdline").setup({
+--   position = {
+--     y = "20%",
+--   },
+-- })
 
 require("lualine").setup({
   options = {
@@ -263,3 +265,34 @@ vim.diagnostic.config({
     },
   },
 })
+
+glow.setup({
+  animation = {
+    enabled = true,
+    duration = 300,
+    animation_type = "zoom",
+    window_scoped = true,
+  },
+  highlenghts = {
+    undo = { hl_color = { bg = "#693232" } },
+    redo = { hl_color = { bg = "#2F4640" } },
+    yank = { hl_color = { bg = "#7A683A" } },
+    paste = { hl_color = { bg = "#325B5B" } },
+    comment = { hl_color = { bg = "#7A5A3D" } },
+  },
+  priority = 2048 * 3,
+})
+
+map("n", "u", glow.undo, { desc = "Undo with highlight" })
+map("n", "U", glow.redo, { desc = "Redo with highlight" })
+map("n", "p", glow.paste_below, { desc = "Paste below with highlight" })
+map("n", "P", glow.paste_above, { desc = "Paste above with highlight" })
+map({ "n", "x" }, "gc", function()
+  local pos = vim.fn.getpos(".")
+  vim.schedule(function()
+    vim.fn.setpos(".", pos)
+  end)
+  return glow.comment()
+end, { expr = true, desc = "Toggle comment with highlight" })
+map("o", "gc", glow.comment_textobject, { desc = "Comment textobject with highlight" })
+map("n", "gcc", glow.comment_line, { expr = true, desc = "Toggle comment line with highlight" })

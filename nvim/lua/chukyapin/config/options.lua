@@ -112,9 +112,8 @@ require("vim._core.ui2").enable({
       wmsg = "msg",
       typed_cmd = "cmd",
     },
-    cmd = { height = 0.5 },
-    dialog = { height = 0.5 },
-    msg = { height = 0.3, timeout = 5000 },
-    pager = { height = 0.5 },
   },
 })
+
+-- メッセージを５秒表示する（ui2のmsg.msg.timeoutの代わり）
+vim.opt.messagesopt = "hit-enter,history:500,progress:c,timeout:5000"
